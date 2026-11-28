@@ -1,3 +1,10 @@
+## [4.0.3](https://github.com/untemps/svelte-use-tooltip/compare/v4.0.2...v4.0.3) (2026-11-28)
+
+
+### Bug Fixes
+
+* Return focus to the target on close only when it was inside the tooltip ([#278](https://github.com/untemps/svelte-use-tooltip/issues/278)) ([0a8be24](https://github.com/untemps/svelte-use-tooltip/commit/0a8be241ce3495384a9cd6bbec19c466f5a88a36))
+
 ## [4.0.2](https://github.com/untemps/svelte-use-tooltip/compare/v4.0.1...v4.0.2) (2026-10-01)
 
 
