@@ -1,3 +1,10 @@
+## [4.0.4](https://github.com/untemps/svelte-use-tooltip/compare/v4.0.3...v4.0.4) (2026-12-06)
+
+
+### Bug Fixes
+
+* Keep the tooltip animation under reduced motion so that animationend fires ([#294](https://github.com/untemps/svelte-use-tooltip/issues/294)) ([cc459c6](https://github.com/untemps/svelte-use-tooltip/commit/cc459c620b614a097e6492f40de64a2a16c6bfdd))
+
 ## [4.0.3](https://github.com/untemps/svelte-use-tooltip/compare/v4.0.2...v4.0.3) (2026-11-28)
 
 
