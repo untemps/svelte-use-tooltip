@@ -50,31 +50,29 @@
 	border-color: transparent black transparent transparent;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.__tooltip-enter {
-		animation: tooltipFadeIn 0.2s linear forwards;
-	}
+.__tooltip-enter {
+	animation: tooltipFadeIn 0.2s linear forwards;
+}
 
-	.__tooltip-leave {
-		animation: tooltipFadeOut 0.2s linear forwards;
-	}
+.__tooltip-leave {
+	animation: tooltipFadeOut 0.2s linear forwards;
+}
 
-	@keyframes tooltipFadeIn {
-		from {
-			opacity: 0;
-		}
-		to {
-			opacity: 1;
-		}
+@keyframes tooltipFadeIn {
+	from {
+		opacity: 0;
 	}
+	to {
+		opacity: 1;
+	}
+}
 
-	@keyframes tooltipFadeOut {
-		from {
-			opacity: 1;
-		}
-		to {
-			opacity: 0;
-		}
+@keyframes tooltipFadeOut {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
 	}
 }
 
