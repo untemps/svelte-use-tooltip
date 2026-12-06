@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { useTooltip } from '$lib';
+	import { useTooltip } from '#lib';
 
 	let textContent = $state(null);
 	let useCustomClass = $state(false);

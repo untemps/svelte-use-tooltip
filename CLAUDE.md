@@ -40,7 +40,8 @@ use:useTooltip={params}
 - `src/lib/useTooltip.ts` — thin Svelte action wrapper; instantiates `Tooltip`, forwards `update()` and `destroy()` calls, and imports the default stylesheet
 - `src/lib/Tooltip.ts` — all tooltip logic in one class, with its state in `#private` fields
 - `src/lib/useTooltip.css` — default styles (`__tooltip`, `__tooltip-<position>`, `__tooltip-enter` / `__tooltip-leave`); the `containerClassName` and animation class name options replace them
-- `src/routes/+page.svelte` — demo page with a settings panel for every option (not published)
+- `src/routes/+page.svelte` — demo page with a settings panel for every option (not published). It imports the library through `#lib`, a subpath import declared in the `imports` field of `package.json`, because SvelteKit 3 removed `$lib`.
+- `vite.config.ts` — SvelteKit 3 reads its options from the `sveltekit({ ... })` plugin call (here the `adapter-static` adapter); a `svelte.config.js` file is no longer supported and makes every Vite, Vitest and `svelte-kit sync` run fail
 
 `svelte-package` compiles `src/lib` to `.js` and `.d.ts` files in `dist/`, the only published folder.
 
