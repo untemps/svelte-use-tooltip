@@ -40,10 +40,12 @@ use:useTooltip={params}
 - `src/lib/useTooltip.ts` — thin Svelte action wrapper; instantiates `Tooltip`, forwards `update()` and `destroy()` calls, and imports the default stylesheet
 - `src/lib/Tooltip.ts` — all tooltip logic in one class, with its state in `#private` fields
 - `src/lib/useTooltip.css` — default styles (`__tooltip`, `__tooltip-<position>`, `__tooltip-enter` / `__tooltip-leave`); the `containerClassName` and animation class name options replace them
-- `src/routes/+page.svelte` — demo page with a settings panel for every option (not published). It imports the library through `#lib`, a subpath import declared in the `imports` field of `package.json`, because SvelteKit 3 removed `$lib`.
+- `src/routes/` — the demo site (not published): one card per capability of the library, laid out like the react-vocal demo. `+page.svelte` assembles the header, the intro and the grid of `cards/*Card.svelte`; each card runs the real action on its own targets, has controls for the options it covers and a "View source" panel. Shared pieces live in `components/` (`Card`, `CodeBlock`, `Segmented`, `EventLog`, ...), the design tokens and primitives in `styles/`, helpers in `utils/`. The demo imports the library through `#lib`, a subpath import declared in the `imports` field of `package.json`, because SvelteKit 3 removed `$lib`.
 - `vite.config.ts` — SvelteKit 3 reads its options from the `sveltekit({ ... })` plugin call (here the `adapter-static` adapter); a `svelte.config.js` file is no longer supported and makes every Vite, Vitest and `svelte-kit sync` run fail
 
 `svelte-package` compiles `src/lib` to `.js` and `.d.ts` files in `dist/`, the only published folder.
+
+**Demo cards:** when an option is added or changes behavior, update the card that covers it, or add a card and register it in the `cards` array of `+page.svelte`. The source shown in a card is built with `svelteSource()` (`utils/snippet.ts`): never write a literal `<script>` tag in a string of a `.svelte` file, since the `<\/script>` workaround fails ESLint (`no-useless-escape`) and made Vite's dependency scan report the example's import as unresolved. A tooltip is appended to `<body>`, so the styles of a custom `containerClassName` or animation class must be `:global()`.
 
 **Rendering:** With `portal: true` (default), the tooltip is appended to `document.body` with `position: fixed` and copies the target's computed font. With `portal: false`, it is appended inside the target, which gets `position: relative`. Each instance has a unique id (`tooltip-<uuid>`), which the target references in `aria-describedby` while the tooltip is shown.
 
