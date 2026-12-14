@@ -63,6 +63,8 @@ Development-only warnings are gated on `DEV` from `esm-env` (see `#warnIfNoConte
 
 Tests live in `src/lib/__tests__/useTooltip.test.ts` and run with Vitest in jsdom. They call the action function directly on DOM nodes built with `@untemps/utils` helpers, without mounting Svelte components, and fire events with `@testing-library/svelte`. `afterEach` destroys every instance with the static `Tooltip.destroy()`. Tooltip ids are random, so tests find tooltips by role (`[role="tooltip"]`) or by their content, never by id.
 
+jsdom computes no layout, so a geometry bug (such as the hover bridge sliding over the target) cannot be reproduced there. The "default stylesheet" test checks `src/lib/useTooltip.css` as text instead, read from disk with `import.meta.dirname`: Vitest empties a CSS import (`?raw` included) and Vite rewrites `new URL('...', import.meta.url)`, so neither returns the file content.
+
 The setup file `vitest.setup.ts` loads the `@testing-library/jest-dom` matchers and defines global helpers used throughout tests. Each helper fires its events, then waits 1 ms (`standby(1)`):
 
 - `_enter(trigger)` / `_leave(trigger)` / `_enterAndLeave(trigger)` — simulate mouseOver + mouseEnter, then mouseLeave
