@@ -17,13 +17,6 @@
 	border-style: solid;
 }
 
-/*
- * Invisible bridge between the tooltip and its target, sized by the inline styles that
- * `#createAndAddTooltipArea` (Tooltip.ts) adds. The negative margin cancels `top` and `left`, so
- * the area starts at the corner of the tooltip. Without an explicit `top`, it would start where
- * its element sits in the text flow, that is on the last line of a wrapped text, and slide over
- * the target: the pointer would then leave the target, which hides the tooltip, and so on.
- */
 .__tooltip-area {
 	position: absolute;
 	top: 0.5rem;
