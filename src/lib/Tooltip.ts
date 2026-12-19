@@ -787,10 +787,6 @@ class Tooltip {
 	async #appendTooltipToTarget() {
 		if (this.#tooltip?.parentNode) return;
 
-		if (this.#animated) {
-			await this.#transitionTooltip(true);
-		}
-
 		if (!this.#isInteractive()) {
 			this.#target!.setAttribute('aria-describedby', this.#id);
 		}
@@ -829,6 +825,10 @@ class Tooltip {
 		this.#observer!.wait(this.#tooltip!, { events: [DOMObserver.ADD] }).then(() => {
 			if (this.#destroyed) return;
 			this.#positionTooltip();
+			// The enter animation starts once the tooltip is placed: a transform such as scale()
+			// would otherwise shrink the rect measured above, and the tooltip would stay misplaced
+			// after the animation.
+			if (this.#animated && this.#tooltip?.parentNode) this.#transitionTooltip(true);
 		});
 		const container = this.#portal ? document.body : this.#target!;
 		container.appendChild(this.#tooltip!);

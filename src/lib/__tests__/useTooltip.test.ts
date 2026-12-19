@@ -1592,6 +1592,28 @@ describe('useTooltip', () => {
 	});
 
 	describe('useTooltip props: animated', () => {
+		test('Adds the enter class once the tooltip is positioned', async () => {
+			// A transform such as scale() in the enter animation shrinks the rect that is measured to
+			// position the tooltip, which would leave it misplaced after the animation.
+			const enterClassWhenMeasured: boolean[] = [];
+			const spy = vi
+				.spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+				.mockImplementation(function (this: HTMLElement) {
+					if (this !== target)
+						enterClassWhenMeasured.push(this.classList.contains('__tooltip-enter'));
+					return { top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 } as DOMRect;
+				});
+			try {
+				action = createAction(target, { ...options, animated: true });
+				await _enter(target);
+				expect(enterClassWhenMeasured.length).toBeGreaterThan(0);
+				expect(enterClassWhenMeasured).not.toContain(true);
+				expect(tooltipEl()).toHaveClass('__tooltip-enter');
+			} finally {
+				spy.mockRestore();
+			}
+		});
+
 		test('Animates tooltip disappearance', async () => {
 			action = createAction(target, {
 				...options,
