@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 yarn dev          # Start the demo app (SvelteKit) on http://localhost:5173
 yarn build        # Build the demo site (build/) and package the library (dist/)
-yarn package      # Package the library only: svelte-kit sync, svelte-package, publint
+yarn package      # Package the library only: svelte-kit sync, svelte-package, fix-dts, publint
 yarn preview      # Serve the built demo site
 yarn lint         # Check formatting (Prettier) and linting (ESLint)
 yarn format       # Auto-format all files with Prettier
@@ -58,6 +58,8 @@ use:useTooltip={params}
 
 Development-only warnings are gated on `DEV` from `esm-env` (see `#warnIfNoContent`).
 
+**Relative imports and declaration files:** Relative imports in `src/lib` end in `.js` (`./Tooltip.js`, even from a `.ts` file), because `svelte-package` copies the specifiers as is into `dist/` and TypeScript consumers on `moduleResolution: node16` or `nodenext` reject extensionless ones (TS2835, or every exported type silently `any`). `svelte-package` also copies `import './useTooltip.css'` into `dist/useTooltip.d.ts`, which TypeScript 6 and later reports (TS2882) to consumers with `skipLibCheck: false` that declare no `*.css` module. So `scripts/fix-dts.js` runs after `svelte-package`: it drops stylesheet imports from `dist/**/*.d.ts` and fails the build on a relative specifier without extension.
+
 ## Testing
 
 Tests live in `src/lib/__tests__/useTooltip.test.ts` and run with Vitest in jsdom. They call the action function directly on DOM nodes built with `@untemps/utils` helpers, without mounting Svelte components, and fire events with `@testing-library/svelte`. `afterEach` destroys every instance with the static `Tooltip.destroy()`. Tooltip ids are random, so tests find tooltips by role (`[role="tooltip"]`) or by their content, never by id.
@@ -72,6 +74,8 @@ The setup file `vitest.setup.ts` loads the `@testing-library/jest-dom` matchers 
 `yarn test:ci` enforces coverage thresholds through `@vitest/coverage-v8`: 95% of statements, functions and lines, 90% of branches.
 
 `yarn build` leaves compiled test copies in `.svelte-kit/__package__/__tests__`, and Vitest then runs them too. After a build, run `rm -rf .svelte-kit/__package__` before testing or committing.
+
+`scripts/__tests__/fix-dts.test.js` tests the post-build script `scripts/fix-dts.js` through its command line, on temporary folders of fixture files.
 
 ## Commits and release
 
