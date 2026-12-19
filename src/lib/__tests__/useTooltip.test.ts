@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeEach, expect, describe, test, vi } from 'vitest';
 import type { Mock } from 'vitest';
 import { fireEvent } from '@testing-library/svelte';
@@ -3047,6 +3049,18 @@ describe('useTooltip', () => {
 			expect(getElement('#content')).not.toBeInTheDocument();
 			await _enter(target);
 			expect(getElement('#content')).toBeInTheDocument();
+		});
+	});
+
+	describe('useTooltip default stylesheet', () => {
+		// jsdom computes no layout, and a CSS import is emptied by Vitest: read the stylesheet as text.
+		const css = readFileSync(join(import.meta.dirname, '..', 'useTooltip.css'), 'utf8');
+
+		test('Anchors the hover bridge to the corner of the tooltip', () => {
+			// Without an explicit top, the bridge starts on the last line of a wrapped text and slides
+			// over the target: the pointer leaves the target, which hides the tooltip, and so on.
+			const rule = css.match(/\.__tooltip-area\s*\{([^}]*)\}/)?.[1] ?? '';
+			expect(rule).toMatch(/(^|[;\s])top\s*:/);
 		});
 	});
 });
