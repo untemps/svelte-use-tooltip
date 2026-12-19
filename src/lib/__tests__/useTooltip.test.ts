@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeEach, expect, describe, test, vi } from 'vitest';
 import type { Mock } from 'vitest';
 import { fireEvent } from '@testing-library/svelte';
@@ -1592,6 +1594,28 @@ describe('useTooltip', () => {
 	});
 
 	describe('useTooltip props: animated', () => {
+		test('Adds the enter class once the tooltip is positioned', async () => {
+			// A transform such as scale() in the enter animation shrinks the rect that is measured to
+			// position the tooltip, which would leave it misplaced after the animation.
+			const enterClassWhenMeasured: boolean[] = [];
+			const spy = vi
+				.spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+				.mockImplementation(function (this: HTMLElement) {
+					if (this !== target)
+						enterClassWhenMeasured.push(this.classList.contains('__tooltip-enter'));
+					return { top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 } as DOMRect;
+				});
+			try {
+				action = createAction(target, { ...options, animated: true });
+				await _enter(target);
+				expect(enterClassWhenMeasured.length).toBeGreaterThan(0);
+				expect(enterClassWhenMeasured).not.toContain(true);
+				expect(tooltipEl()).toHaveClass('__tooltip-enter');
+			} finally {
+				spy.mockRestore();
+			}
+		});
+
 		test('Animates tooltip disappearance', async () => {
 			action = createAction(target, {
 				...options,
@@ -3047,6 +3071,18 @@ describe('useTooltip', () => {
 			expect(getElement('#content')).not.toBeInTheDocument();
 			await _enter(target);
 			expect(getElement('#content')).toBeInTheDocument();
+		});
+	});
+
+	describe('useTooltip default stylesheet', () => {
+		// jsdom computes no layout, and a CSS import is emptied by Vitest: read the stylesheet as text.
+		const css = readFileSync(join(import.meta.dirname, '..', 'useTooltip.css'), 'utf8');
+
+		test('Anchors the hover bridge to the corner of the tooltip', () => {
+			// Without an explicit top, the bridge starts on the last line of a wrapped text and slides
+			// over the target: the pointer leaves the target, which hides the tooltip, and so on.
+			const rule = css.match(/\.__tooltip-area\s*\{([^}]*)\}/)?.[1] ?? '';
+			expect(rule).toMatch(/(^|[;\s])top\s*:/);
 		});
 	});
 });

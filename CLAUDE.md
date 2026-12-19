@@ -49,7 +49,7 @@ use:useTooltip={params}
 
 **Rendering:** With `portal: true` (default), the tooltip is appended to `document.body` with `position: fixed` and copies the target's computed font. With `portal: false`, it is appended inside the target, which gets `position: relative`. Each instance has a unique id (`tooltip-<uuid>`), which the target references in `aria-describedby` while the tooltip is shown.
 
-**Positioning:** The tooltip is positioned when shown, then again on window resize or scroll and on scroll of any scrollable ancestor. If the preferred `position` (`top` / `bottom` / `left` / `right`) doesn't fit in the viewport, a horizontal tooltip with `width: 'auto'` is narrowed to the available space (80px minimum); otherwise it moves to another side, trying them from the most to the least room, and `onPlacementChange(from, to)` fires.
+**Positioning:** The tooltip is positioned when shown, then again on window resize or scroll and on scroll of any scrollable ancestor. If the preferred `position` (`top` / `bottom` / `left` / `right`) doesn't fit in the viewport, a horizontal tooltip with `width: 'auto'` is narrowed to the available space (80px minimum); otherwise it moves to another side, trying them from the most to the least room, and `onPlacementChange(from, to)` fires. The enter animation class is added after the first placement, because `getBoundingClientRect()` includes transforms: a `scale()` animation would shrink the measured size and leave the tooltip misplaced once it ends.
 
 **Showing and hiding:** `showOn` / `hideOn` list the target events that show and hide the tooltip (defaults: `mouseenter`, `focusin` / `mouseleave`, `focusout`); an event in both lists toggles it. `touchBehavior`, `enterDelay` / `leaveDelay`, `animated` and the Escape key also apply. `open: true` locks the tooltip open; `open: false` closes it once.
 
@@ -64,6 +64,8 @@ Development-only warnings are gated on `DEV` from `esm-env` (see `#warnIfNoConte
 ## Testing
 
 Tests live in `src/lib/__tests__/useTooltip.test.ts` and run with Vitest in jsdom. They call the action function directly on DOM nodes built with `@untemps/utils` helpers, without mounting Svelte components, and fire events with `@testing-library/svelte`. `afterEach` destroys every instance with the static `Tooltip.destroy()`. Tooltip ids are random, so tests find tooltips by role (`[role="tooltip"]`) or by their content, never by id.
+
+jsdom computes no layout, so a geometry bug (such as the hover bridge sliding over the target) cannot be reproduced there. The "default stylesheet" test checks `src/lib/useTooltip.css` as text instead, read from disk with `import.meta.dirname`: Vitest empties a CSS import (`?raw` included) and Vite rewrites `new URL('...', import.meta.url)`, so neither returns the file content.
 
 The setup file `vitest.setup.ts` loads the `@testing-library/jest-dom` matchers and defines global helpers used throughout tests. Each helper fires its events, then waits 1 ms (`standby(1)`):
 
