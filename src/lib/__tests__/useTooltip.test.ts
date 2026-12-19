@@ -8,10 +8,10 @@ import { getElement } from '@untemps/utils/dom/getElement';
 import { removeElement } from '@untemps/utils/dom/removeElement';
 import { standby } from '@untemps/utils/async/standby';
 
-import useTooltip from '../useTooltip';
-import type { TooltipOptions } from '../useTooltip';
-import Tooltip from '../Tooltip';
-import type { ContentAction, ContentActions } from '../Tooltip';
+import useTooltip from '../useTooltip.js';
+import type { TooltipOptions } from '../useTooltip.js';
+import Tooltip from '../Tooltip.js';
+import type { ContentAction, ContentActions } from '../Tooltip.js';
 
 type FullAction = { update: (params: TooltipOptions) => void; destroy: () => Promise<void> };
 type BoundContentAction = ContentAction & { callbackParams: unknown[] };
