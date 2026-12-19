@@ -1,3 +1,10 @@
+## [4.0.6](https://github.com/untemps/svelte-use-tooltip/compare/v4.0.5...v4.0.6) (2026-12-19)
+
+
+### Bug Fixes
+
+* Add explicit extensions to relative imports ([#290](https://github.com/untemps/svelte-use-tooltip/issues/290)) ([2192915](https://github.com/untemps/svelte-use-tooltip/commit/2192915229f7af6a8d690a59e08bc2a1720cea04))
+
 ## [4.0.5](https://github.com/untemps/svelte-use-tooltip/compare/v4.0.4...v4.0.5) (2026-12-19)
 
 
