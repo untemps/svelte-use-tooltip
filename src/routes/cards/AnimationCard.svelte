@@ -27,16 +27,17 @@
 	:global(.anim-slide-out) {
 		animation: slide-out 0.18s ease-in forwards;
 	}
+	/* Slide away from the target: moving towards it would put the tooltip over the pointer */
 	@keyframes slide-in {
 		from {
 			opacity: 0;
-			transform: translateY(8px);
+			transform: translateY(-8px);
 		}
 	}
 	@keyframes slide-out {
 		to {
 			opacity: 0;
-			transform: translateY(8px);
+			transform: translateY(-8px);
 		}
 	}`,
 		pop: `	:global(.anim-pop-in) {
@@ -44,6 +45,11 @@
 	}
 	:global(.anim-pop-out) {
 		animation: pop-out 0.15s ease-in forwards;
+	}
+	/* The tooltip sits above its target: grow from the edge that faces it */
+	:global(.anim-pop-in),
+	:global(.anim-pop-out) {
+		transform-origin: bottom center;
 	}
 	@keyframes pop-in {
 		from {
@@ -116,17 +122,24 @@
 		animation: pop-out 0.15s ease-in forwards;
 	}
 
+	/* The tooltip sits above its target: grow from the edge that faces it. */
+	:global(.anim-pop-in),
+	:global(.anim-pop-out) {
+		transform-origin: bottom center;
+	}
+
+	/* Slide away from the target: moving towards it would put the tooltip over the pointer. */
 	@keyframes slide-in {
 		from {
 			opacity: 0;
-			transform: translateY(8px);
+			transform: translateY(-8px);
 		}
 	}
 
 	@keyframes slide-out {
 		to {
 			opacity: 0;
-			transform: translateY(8px);
+			transform: translateY(-8px);
 		}
 	}
 
