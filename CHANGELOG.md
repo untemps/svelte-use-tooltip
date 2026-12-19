@@ -1,3 +1,10 @@
+## [4.0.5](https://github.com/untemps/svelte-use-tooltip/compare/v4.0.4...v4.0.5) (2026-12-19)
+
+
+### Bug Fixes
+
+* Place the tooltip before its enter animation starts ([#296](https://github.com/untemps/svelte-use-tooltip/issues/296)) ([0b94f8f](https://github.com/untemps/svelte-use-tooltip/commit/0b94f8f0ae62596413eacb93388a3bb7eba2a190))
+
 ## [4.0.4](https://github.com/untemps/svelte-use-tooltip/compare/v4.0.3...v4.0.4) (2026-12-06)
 
 
